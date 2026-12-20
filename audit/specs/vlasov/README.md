@@ -2,6 +2,8 @@
 
 For the [1x1v degree-one specification][spec], the velocity volume integral for mode 3 is **0** where the weak form gives **4/3**. The same discrepancy appears in [Lean][lean] and [C][c].
 
+**Related report.** On September 9, 2026, [jasisz identified the same coordinate mix-up in a 2D advection volume term](https://github.com/lanyonai/AdvectionDiffusion/issues/7). That [scalar example](../scalars/#earlier-reports-and-the-december-revisions) gave the expected result when retested in December. We found no earlier public report of the Vlasov instance below. The [August Vlasov issue](https://github.com/lanyonai/ElectrostaticVlasov/issues/1) concerns division by zero in the wave calculation.
+
 ## A positive distribution with a nonzero slope
 
 On the reference square $[-1,1]^2$, take $q=m=E_x=1$ and $f=2+\xi$. This distribution ranges from 1 to 3. The [basis and face formulas][basis] put its coefficients in the order $(2,1,0,0)$. The [velocity flux][flux] is $q E_x f/m=2+\xi$.

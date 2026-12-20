@@ -18,7 +18,9 @@ The [corresponding Lean theorem][lean] states that both waves vanish for equal i
 
 ## Prior reports and reproduction
 
-Earlier reports identified zero-speed cases in [AdvectionDiffusion #4 by ilerik](https://github.com/lanyonai/AdvectionDiffusion/issues/4), [BurgersEquation #2 by jsmorph](https://github.com/lanyonai/BurgersEquation/issues/2) and [ElectrostaticVlasov #1 by jasisz](https://github.com/lanyonai/ElectrostaticVlasov/issues/1). This check covers the [December revisions](../../revisions.json), including the finite-volume and DG variants.
+[ilerik reported advection on July 30](https://github.com/lanyonai/AdvectionDiffusion/issues/4). On August 18, jasisz showed [a Burgers sonic point with two reconstructed zeros](https://github.com/lanyonai/AdvectionDiffusion/issues/4#issuecomment-5334195906) and reported [the Vlasov division](https://github.com/lanyonai/ElectrostaticVlasov/issues/1). [jsmorph filed the standalone Burgers issue on September 9](https://github.com/lanyonai/BurgersEquation/issues/2).
+
+[Courant Kernel](https://github.com/demirelo/courant-kernel/blob/63d23367f086455b9ef071a68e42be3259a65140/benchmarks/lanyon/lf_audit/README.md) also tested 72 advection and Burgers directions. Our [December checks](../../revisions.json) cover those two families and 28 Vlasov directions, each with a unit-speed control.
 
 From the audit root, with the three pinned repositories under `DIR`, run
 

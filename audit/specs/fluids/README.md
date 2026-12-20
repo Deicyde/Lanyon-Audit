@@ -4,9 +4,11 @@ These tests cover all 14 [Euler variants][euler] and all 14 [MHD variants][mhd] 
 
 **Prior reports.** On earlier revisions, jasisz identified [the missing stationary mode](https://github.com/lanyonai/IdealMHD/issues/1) on August 27, 2026, [missing cleaning waves in the Lax–Friedrichs bound](https://github.com/lanyonai/IdealMHD/issues/2) on August 31 and [a defective flux Jacobian](https://github.com/lanyonai/IdealMHD/issues/4) on September 6 across the three 1D–3D cleaning models. The Jacobian check below uses the same positive-pressure resonance as issue #4. The December solver uses HLL.
 
-On December 10, thinkthoughts [documented the pressure-domain gap in full Euler](https://github.com/lanyonai/CompressibleEuler/issues/5), covering 1D–3D. jsmorph explained the limited hyperbolicity statements in [Euler on August 19](https://github.com/lanyonai/CompressibleEuler/issues/4) and [MHD on August 31](https://github.com/lanyonai/IdealMHD/issues/3). The checks here include the December DG variants where applicable.
+jsmorph explained the limited hyperbolicity statements in [Euler on August 19](https://github.com/lanyonai/CompressibleEuler/issues/4) and [MHD on August 31](https://github.com/lanyonai/IdealMHD/issues/3). The checks here include the December DG variants where applicable.
 
 ## Positive-pressure cells produce a negative-pressure face
+
+On August 18, 2026, [jasisz gave a three-cell Euler example](https://github.com/lanyonai/CompressibleEuler/issues/3#issuecomment-5333142299) from a double rarefaction simulation. All three cells had positive internal energy and the reconstructed face had negative internal energy, even in exact arithmetic. Here we use simple fractions, prove the Euler pressures in Lean and test the same inputs in MHD.
 
 The [componentwise minmod reconstruction][minmod] can generate a state outside the domain of the [acoustic square root][gas]. With zero magnetic field, pressure is $p=E-m^2/(2\rho)$ for this choice of adiabatic index.
 
@@ -21,7 +23,11 @@ Minmod selects a slope of 1 for momentum and 0 for density and energy. The resul
 
 [Pressure.lean](Pressure.lean) checks all four pressures using the published 1D Euler reconstruction. The upstream [constant][const] and [common-slope][linear] theorems do not require positivity on this stencil.
 
-A related **input-domain gap** extends to all **21 variants** with energy, including DG. Take $m=2$ and $E=1$. The [Euler][gas] and [MHD][clean] assumptions accept the state even though $p=-1$. The acoustic radicand is −2 and C returns a NaN. This second test starts with unphysical pressure. The stencil above starts with physical cell states.
+## Validators accept negative pressure directly
+
+In August, [jsmorph described the Euler pressure requirement](https://github.com/lanyonai/CompressibleEuler/issues/4) and [jasisz gave an MHD counterexample](https://github.com/lanyonai/IdealMHD/issues/1). On December 10, [thinkthoughts proved an Euler counterexample](https://github.com/lanyonai/CompressibleEuler/issues/5) with the same density, momentum and energy as the test below and $\gamma=7/5$.
+
+The input-domain gap extends to all **21 variants** with energy, including DG. Take $m=2$ and $E=1$. The [Euler][gas] and [MHD][clean] assumptions accept the state even though $p=-1$. The acoustic radicand is −2 and C returns a NaN. This second test starts with unphysical pressure. The stencil above starts with physical cell states.
 
 ## A cleaning model without a complete eigenbasis
 

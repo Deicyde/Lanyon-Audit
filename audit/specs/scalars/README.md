@@ -7,7 +7,7 @@ In **eight specifications**, Lanyon requires positive diagonal entries for a ful
 | Advection–diffusion | [Racket][a2] | [Racket][a21] | [Racket][a22] | [Racket][a3] |
 | Viscous Burgers | [Racket][b2] | [Racket][b21] | [Racket][b22] | [Racket][b3] |
 
-[jsmorph reported this matrix and gradient in BurgersEquation #4](https://github.com/lanyonai/BurgersEquation/issues/4) on September 9, 2026. Here we check the December revisions across both repositories and all eight variants.
+[jsmorph reported this matrix and gradient in BurgersEquation #4](https://github.com/lanyonai/BurgersEquation/issues/4) on September 9, 2026. [Courant Kernel](https://github.com/demirelo/courant-kernel/blob/63d23367f086455b9ef071a68e42be3259a65140/benchmarks/lanyon/diffusion_audit/README.md#validation-and-controls) also recorded eight accepted indefinite tensors across both repositories. Here we check the negative direction with jsmorph’s example in all eight December variants.
 
 ## Counterexample
 
