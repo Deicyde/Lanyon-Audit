@@ -67,7 +67,8 @@ def classify(repo, path, name, s, defs, state):
 
     # The only theorem hypothesis in these templates is the speed gap.
     if family != "FluxConservative":
-        test(re.fullmatch(r"theorem \w+ (?:\(\w+\s*:\s*\w+\)\s*)+:\s*.+", s, re.S))
+        test(re.fullmatch(r"theorem \w+ (?:\(\w+\s*:\s*(?:Coordinates|State|Parameters|Real)\)\s*)+:\s*.+",
+                          s, re.S))
         test("→" not in s and "≠" not in s)
     flat = " ".join(s.split())
     count = len(state)
@@ -191,8 +192,22 @@ def classify(repo, path, name, s, defs, state):
         test("InterfaceStateExprs C C U U P" in flat)
         return result("restricted", "equal interface values")
     if family == "InterfaceStateSymmetric":
-        test(flat.count("InterfaceStateExprs") == 2)
+        test(f"{d}InterfaceStateExprs C_L{d} C_R{d} U_L{d} U_R{d} P" in flat)
+        test(f"{d}InterfaceStateExprs C_R{d} C_L{d} U_R{d} U_L{d} P" in flat)
         return result("general", "swap both interface inputs")
+    if family in ("InterfaceGradientConsistency", "InterfaceGradientAntisymmetric"):
+        for term in flat.split("∧"):
+            calls = re.findall(d + r"InterfaceGradientExprs ([^()]+)\)", term)
+            if family.endswith("Consistency"):
+                test(len(calls) == 1)
+                vals = [v for v in calls[0].split() if v.startswith("U")]
+                test(vals and vals[::2] == vals[1::2])
+            else:
+                test(len(calls) == 2)
+                a, b = (args.split() for args in calls)
+                test([v for v in a if v.startswith("C")] == [v for v in b if v.startswith("C")])
+                left, right = ([v for v in args if v.startswith("U")] for args in (a, b))
+                test(left and left[::2] == right[1::2] and left[1::2] == right[::2])
     if family == "InterfaceGradientConsistency":
         test("InterfaceGradientExprs" in flat and all("= 0" in t for t in flat.split("∧")))
         return result("restricted", "paired equal gradient inputs")
@@ -245,7 +260,16 @@ def main():
     p.add_argument("--repo", choices=REVISIONS)
     p.add_argument("--write", action="store_true", help="Regenerate the published index")
     args = p.parse_args()
-    rows = [row for item in sources(args.clones, args.repo) for row in analyze(item).values()]
+    batch = sources(args.clones, args.repo)
+    rows = [row for item in batch for row in analyze(item).values()]
+    lemma_texts = {}
+    for repo, path, data in batch:
+        lemmas = [b for b in blocks(data.decode()) if b.startswith("lemma ")]
+        require(len(lemmas) == RESULTS[repo, path]["lemmas"] == 2, path)
+        require({b.split()[1] for b in lemmas} == {"two_wave_flux_jump", "Rinv_sym_gap"}, path)
+        for b in lemmas:
+            prior = lemma_texts.setdefault(b.split()[1], compact(b))
+            require(compact(b) == prior, (path, "different helper lemma"))
     for repo in ([args.repo] if args.repo else REVISIONS):
         buf = io.StringIO()
         writer = csv.writer(buf, delimiter="\t", lineterminator="\n")
@@ -256,7 +280,8 @@ def main():
             path.write_text(buf.getvalue(), encoding="utf-8")
         else:
             require(path.read_text(encoding="utf-8") == buf.getvalue(), f"index differs for {repo}")
-    print(f"{len(rows)} declarations")
+    print(f"{len(rows)} theorem declarations with {len({(row[3], row[5]) for row in rows})} distinct repository/name pairs")
+    print(f"Two helper lemmas each recur unchanged in {len(batch)} files, ignoring whitespace")
     for col in (0, 2):
         for label, count in sorted(Counter(row[col] for row in rows).items()):
             print(f"{count:4}  {label}")

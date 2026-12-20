@@ -6,6 +6,12 @@
 
 The [full audit](audit/) covers 3,644 theorem declarations and 212 lemmas across seven solver repositories. It distinguishes false statements from definitions that omit required fields. See the [original-source replay](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427) and the [independent Lean proofs](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50684107262).
 
+## What the passing theorems establish
+
+[The statement-by-statement audit](audit/substance/) covers all **3,634** theorem declarations that passed the axiom check. It found 598 type-only claims or self-comparisons, 262 direct consequences of definitions, 2,178 checks on restricted inputs and 596 broader local identities. Of those 596, 196 relate physical flux jumps to wave fluctuations when the two speeds differ.
+
+Two examples show why scope matters. A passing stability comparison [misses an eigenvalue twice the largest reported speed](audit/spectrum/). Fourteen passing time-step checks [miss a Dy/Dz mix-up in seven stage functions](audit/stages/). The formal statements still hold in both examples.
+
 ## Exact theorems published by Lanyon
 
 Both appear in [Lanyon AI Inc.’s `GeneralRelativisticMaxwell` repository, commit `10b2644`](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_2d_dg_p2.lean#L7374-L7670), in `proofs/gr_hyperbolic_maxwell_2d_dg_p2.lean`. The namespace is `gr_hyperbolic_maxwell_2d_p2_modal_dg`.

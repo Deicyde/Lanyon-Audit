@@ -17,6 +17,10 @@ The December 20, 2026 [replay](https://github.com/Deicyde/lanyon-maxwell-counter
 
 [Per-file results](results.jsonl) · [Lean diagnostics](diagnostics.txt) · [Checker](check.py) · [Separate tests on modified copies](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50684597639)
 
+## What the passing statements guarantee
+
+[The follow-up audit](substance/) classifies each of the 3,634 passing theorem declarations and links it to the pinned source. It includes new Lean and C checks of a [wave speed that the tables miss](spectrum/) and [seven stage functions that use the wrong derivative](stages/).
+
 ## What Lean reported
 
 Lean returned an axiom report for all 3,856 declarations. **3,634 theorem declarations and all 212 lemmas** used only standard axioms or none. The other ten theorem declarations depended on Lean’s error-recovery placeholder `sorryAx`.
