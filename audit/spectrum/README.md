@@ -29,7 +29,7 @@ Set `c = chi = gamma = 1`, `alpha = 1/4`, and all remaining state coordinates to
 
 ## Reproduce
 
-After the [repository setup](../../README.md#reproduce-the-challenge), run this command from the repository root.
+After the [repository setup](../../CHALLENGE.md#reproduce-the-challenge), run this command from the repository root.
 
 ```sh
 lake env python3 audit/spectrum/check_spectrum.py

@@ -47,17 +47,17 @@ def quantify(declaration, direction):
     ).replace("(P : Parameters) :\n", "(P : Parameters),\n", 1)
 
 
-readme = (ROOT / "README.md").read_text(encoding="utf-8")
+challenge = (ROOT / "CHALLENGE.md").read_text(encoding="utf-8")
 expected = definitions
 for direction, first, last in [("x", 7374, 7498), ("y", 7523, 7647)]:
     declaration = section(first, last)
-    if "```lean\n" + declaration + "```" not in readme:
-        raise SystemExit(f"The {direction} declaration in the README differs from upstream")
+    if "```lean\n" + declaration + "```" not in challenge:
+        raise SystemExit(f"The {direction} declaration in CHALLENGE.md differs from upstream")
     expected += quantify(declaration, direction) + "\n\n"
 expected += "end gr_hyperbolic_maxwell_2d_p2_modal_dg\n"
 if (ROOT / "LanyonStatement.lean").read_text(encoding="utf-8") != expected:
     raise SystemExit("Definitions or the quantified statements differ from upstream")
 
 print("Both snapshots match the pinned Git blobs.")
-print("The README quotes both original theorem declarations.")
+print("CHALLENGE.md quotes both original theorem declarations.")
 print("The definitions and all 24 conjuncts match the upstream Lean statements.")

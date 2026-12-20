@@ -48,7 +48,7 @@ The [reader](source.py) expands literal Racket data, quoted expressions and loca
 
 ## Earlier reports
 
-The [main README](../../README.md#which-counterexamples-were-already-reported) separates findings with no earlier public report located, different examples of known problems and direct reproductions. The December HLL tests revisit several problems first reported in Lax–Friedrichs solvers.
+The [attribution tables](../../PRIOR-REPORTS.md) distinguish findings with no earlier public report, new examples of known problems and direct reproductions. The December HLL tests revisit several problems first reported in Lax–Friedrichs solvers.
 
 - **demirelo** documented the [scalar](https://github.com/lanyonai/AdvectionDiffusion/issues/2) and [Maxwell](https://github.com/lanyonai/MaxwellEquations/issues/1) hyperbolicity templates in July. **jsmorph** documented related [Euler](https://github.com/lanyonai/CompressibleEuler/issues/4), [MHD](https://github.com/lanyonai/IdealMHD/issues/3) and [Burgers](https://github.com/lanyonai/BurgersEquation/issues/3) checks.
 - **jasisz** reported the [Maxwell cleaning speeds](https://github.com/lanyonai/MaxwellEquations/issues/2), [stationary MHD mode](https://github.com/lanyonai/IdealMHD/issues/1), [MHD cleaning speeds](https://github.com/lanyonai/IdealMHD/issues/2), [defective Jacobian](https://github.com/lanyonai/IdealMHD/issues/4), [DG ordering](https://github.com/lanyonai/AdvectionDiffusion/issues/7) and [Euler cancellation](https://github.com/lanyonai/CompressibleEuler/issues/2).
@@ -64,7 +64,7 @@ Run from the repository root with Python 3.9+, Git and a C11 compiler. The drive
 python3 audit/specs/run.py
 ```
 
-After [setting up Lean and Mathlib](../../README.md#reproduce-the-challenge), include the formal checks with
+After [setting up Lean and Mathlib](../../CHALLENGE.md#reproduce-the-challenge), include the formal checks with
 
 ```sh
 lake env python3 audit/specs/run.py --lean

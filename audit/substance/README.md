@@ -39,7 +39,7 @@ The [GR Maxwell mismatch reported by jasisz](https://github.com/lanyonai/General
 
 In seven 2D and 3D GR Maxwell stage functions, the second Runge–Kutta stage uses the derivative of **Dz** in the update for **Dy**. The same choice appears in the Racket specification, Lean and C. The 14 corresponding theorems pass because each sets either the time step or every derivative to zero.
 
-[The nonzero-input test](../stages/) gives **Dy = 1/4** where the componentwise update gives **0**. Lean verified the disagreement in all seven functions and C reproduced it. These examples expose gaps in what the theorems cover. The [two false volume statements](../../README.md#exact-theorems-published-by-lanyon) are a separate finding and are excluded from this count.
+[The nonzero-input test](../stages/) gives **Dy = 1/4** where the componentwise update gives **0**. Lean verified the disagreement in all seven functions and C reproduced it. These examples expose gaps in what the theorems cover. The [two false volume statements](../../CHALLENGE.md#exact-theorems-published-by-lanyon) are a separate finding and are excluded from this count.
 
 ## Which checks carry mathematical content?
 
@@ -99,7 +99,7 @@ The [two algebraic lemmas](https://github.com/lanyonai/AdvectionDiffusion/blob/2
 
 [The Lean generator](proofs.py) discards every upstream proof and retains the necessary source definitions. It checks all 299 existential claims with the supplied value and reflexivity, all 299 comparisons with `le_refl`, 260 direct checks with `rfl`, and two zero-product sums by simplification. It also checks all 196 conservation witnesses against the speed functions and a component of the physical flux. The scanner matches the nonzero-gap hypothesis to those speed functions. The [CI run](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50685928808) verifies every generated declaration’s axiom dependencies.
 
-After [setting up Lean and Mathlib](../../README.md#reproduce-the-challenge), run from the repository root
+After [setting up Lean and Mathlib](../../CHALLENGE.md#reproduce-the-challenge), run from the repository root
 
 ```sh
 python3 audit/substance/scan.py

@@ -37,7 +37,7 @@ The last eight declarations depend on incomplete definitions. This audit found n
 
 ### GeneralRelativisticMaxwell
 
-[The x and y statements](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_2d_dg_p2.lean#L7374-L7670) each assert twelve equalities. The x proof leaves the Dz, By and phi equalities open. The y proof leaves Bx, Bz and psi open. [Three concrete inputs](../README.md#six-failed-equalities) turn the six equations into contradictions. [Challenge.lean](../Challenge.lean) proves each full negation three ways over the reals. After removing only those two declarations and their proofs in a temporary copy, the other 34 theorems and two lemmas check.
+[The x and y statements](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_2d_dg_p2.lean#L7374-L7670) each assert twelve equalities. The x proof leaves the Dz, By and phi equalities open. The y proof leaves Bx, Bz and psi open. [Three concrete inputs](../CHALLENGE.md#six-failed-equalities) turn the six equations into contradictions. [Challenge.lean](../Challenge.lean) proves each full negation three ways over the reals. After removing only those two declarations and their proofs in a temporary copy, the other 34 theorems and two lemmas check.
 
 ### MaxwellEquations
 

@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - name: Compare the README and Lean propositions with the pinned source
+      - name: Compare the quoted declarations and Lean propositions with the pinned source
         run: python3 check_source.py
       - name: Reproduce six failed volume equalities in C
         run: |

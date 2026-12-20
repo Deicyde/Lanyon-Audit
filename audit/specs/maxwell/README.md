@@ -22,7 +22,7 @@ The [HLL speed estimates][hll] use only $|c|$. This interval fails to enclose th
 
 [Bounds.lean](Bounds.lean) checks the flux on the entire line, admissibility inequalities, and the incompatible speeds for 1D. [The script](check.py) tests the Racket flux on every coordinate basis vector at the witness parameters in all 14 files. For each cleaning variant and axis it checks the C flux, [the listed speed][ctable] and [the HLL endpoints][chll] on the states at $t=0,1$.
 
-From the repository root, after [Lean setup](../../../README.md#reproduce-the-challenge), run
+From the repository root, after [Lean setup](../../../CHALLENGE.md#reproduce-the-challenge), run
 
 ```sh
 lake env python3 audit/specs/run.py --group maxwell --lean
