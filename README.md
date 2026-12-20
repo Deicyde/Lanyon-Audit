@@ -1,12 +1,12 @@
-# Two false theorems and two specification errors in Lanyon’s GR Maxwell solvers
+# Lanyon audit
 
-At [Lanyon’s published revision `10b2644`](https://github.com/lanyonai/GeneralRelativisticMaxwell/tree/10b264433d1c34bd6947af270109a79491fb772c), **two Lean theorem statements are false**. In the [source replay](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50683770427/job/156395060611), Lean rejects both proof scripts because they leave goals open. [Challenge.lean](Challenge.lean#L38-L72) proves the negation of each statement.
+**Lean rejected two proofs in Lanyon’s December 19, 2026 GR Maxwell release.** In the [replay of Lanyon’s original files](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50683770427/job/156395060611), each script leaves three equalities unproved. [Challenge.lean](Challenge.lean#L38-L72) proves both statements false, and Lanyon’s C code reproduces all six discrepancies. The public record does not tell us which checks Lanyon ran before publication.
 
-**The published Racket specifications also underestimate a wave speed and use the wrong derivative in a time step.** The related Lean theorems pass because they check narrower claims. For all four findings, the proofs use Lanyon’s Lean definitions and the numerical tests call Lanyon’s C code.
+The [December 19 commit](https://github.com/lanyonai/GeneralRelativisticMaxwell/commit/10b264433d1c34bd6947af270109a79491fb772c), one day before [Lanyon’s announcement](https://x.com/lanyon_ai/status/2134688569302081550), added the affected 2D degree-two solver and the Runge–Kutta formulas discussed below. The flux and speed discrepancy predates the release. [jasisz reported it on August 18](https://github.com/lanyonai/GeneralRelativisticMaxwell/issues/1), four months before the same formulas shipped again.
 
-[Reproduce all four findings](#reproduce-the-challenge) · [Full theorem text](#exact-theorems-published-by-lanyon) · [All six failed equalities](#six-failed-equalities)
+[Two rejected proofs](#two-published-claims-that-lean-rejects) · [Two GR specification findings](#two-gr-maxwell-specification-findings) · [Other six repositories](audit/specs/) · [Reproduce the GR checks](#reproduce-the-challenge)
 
-## Two false published theorems
+## Two published claims that Lean rejects
 
 Both theorems concern the 2D degree-two discontinuous Galerkin solver. Each claims that, for every constant state, twelve volume terms equal four times the corresponding flux. One failed equality refutes the whole statement. **Three fail in each direction.**
 
@@ -17,15 +17,17 @@ Both theorems concern the 2D degree-two discontinuous Galerkin solver. Each clai
 
 Both examples use the origin, $c=\alpha=1$ and $\chi=\gamma=1/2$. All unlisted state fields are zero. The [C test](maxwell_test.c) checks that Lanyon’s validators accept the inputs.
 
-## Two errors in the published specifications
+## Two GR Maxwell specification findings
 
-### 1. The 1D wave speeds miss an eigenvalue
+### 1. The 1D flux and speed table disagree
 
 Lanyon’s [Racket specification](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_hyperbolic_maxwell_1d.rkt#L4-L43) defines both the flux and the wave speeds. Set $\alpha=1/4$, $c=\chi=\gamma=1$ and all other state fields to zero. Varying just $(D_x,\phi)$ gives the flux $(\phi,D_x/4)$. Its Jacobian sends $(2,1)$ to $(1,1/2)$, exactly half the original vector. The other ten components stay zero.
 
-That gives a **wave speed of 1/2**. The largest magnitude in the published table is **1/4**. The [HLL speed estimates](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_hyperbolic_maxwell_1d.rkt#L124-L129) also give only $[-1/4,1/4]$.
+The **published flux has a characteristic speed of 1/2**. The largest magnitude in the published table is **1/4**. The [HLL speed estimates](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_hyperbolic_maxwell_1d.rkt#L124-L129) also give only $[-1/4,1/4]$.
 
-**Why the proofs pass.** [`xHyperbolicity`](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_1d.lean#L462-L474) asks for a real number equal to each already real-valued entry. [`xWaveStability`](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_1d.lean#L499-L511) compares two lists computed from the same formulas. Neither checks that the listed values are eigenvalues of the flux Jacobian.
+The [July](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/b13da44d9e93e9f3c8dbdab48590fc2e08a8bff3/specifications/gr_hyperbolic_maxwell_1d.rkt#L4-L43) and [December](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_hyperbolic_maxwell_1d.rkt#L4-L43) flux and speed definitions are identical. As [jasisz explained](https://github.com/lanyonai/GeneralRelativisticMaxwell/issues/1#issuecomment-5327779112), the flux includes the lapse $\alpha$ in only one of the two coupled terms. This audit establishes the inconsistency. Deciding which formula to change requires the intended physical model.
+
+**Why the proofs pass.** [`xHyperbolicity`](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_1d.lean#L462-L474) asks for a real number equal to each already real-valued entry. [`xWaveStability`](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_1d.lean#L499-L511) compares two lists computed from the same formulas. Neither checks that the listed values are eigenvalues of the flux Jacobian. In July 2026, demirelo documented the hyperbolicity template in [AdvectionDiffusion #2](https://github.com/lanyonai/AdvectionDiffusion/issues/2) and [MaxwellEquations #1](https://github.com/lanyonai/MaxwellEquations/issues/1).
 
 [Lean proof for all 12 rows](audit/spectrum/Spectrum.lean#L36-L69) · [C test](audit/spectrum/spectrum_test.c) · [Full calculation](audit/spectrum/)
 
@@ -44,7 +46,20 @@ Set `dt = 1`, `Dy₀ = Dy₁ = Dy1_rhs = 0` and `Dz1_rhs = 1`. All seven functio
 
 [Lean proof for each function](audit/stages/check_stages.py#L31-L46) · [C test](audit/stages/stage_test.c) · [All seven cases](audit/stages/)
 
-These examples establish a missed wave speed and an incorrect stage update for supplied derivatives. Whether a complete simulation becomes unstable is a separate question.
+These examples concern local formulas and a stage update with supplied derivatives. They do not establish instability of an entire simulation.
+
+## The other six repositories
+
+The [specification audit](audit/specs/) covers all **92 Racket files** in the six other solver repositories at the [December revisions](audit/revisions.json). It distinguishes disagreements between formulas, missing input conditions and C behavior. Several reproduce earlier reports, credited alongside each result.
+
+| Solver | Example from the December code |
+|---|---|
+| [Electrostatic Vlasov](audit/specs/vlasov/) | A mixed volume term is **0** where direct integration gives **4/3**. |
+| [Compressible Euler and ideal MHD](audit/specs/fluids/) | Three cells with positive pressure reconstruct a face with pressure **−1/2**. |
+| [Maxwell](audit/specs/maxwell/) | The flux and table give a speed of **4**. The HLL interval is **[−2, 2]**. |
+| [Advection–diffusion and Burgers](audit/specs/scalars/) | Positive diagonal entries allow a diffusion tensor with **a negative direction**. |
+
+[All counterexamples and controls](audit/specs/) · [Replay of 106 Lean files](audit/) · [Our classification of the 3,634 passing claims](audit/substance/)
 
 ## Exact theorems published by Lanyon
 
@@ -383,7 +398,7 @@ python3 audit/stages/check_stages.py --c-only
 
 ## What the passing theorems establish
 
-The [full audit](audit/) covers 106 Lean files across seven solver repositories, including 3,644 theorem declarations and 212 lemmas. The [statement-by-statement analysis](audit/substance/) classifies all 3,634 passing theorem declarations and explains which correctness properties they establish.
+The [full audit](audit/) covers 106 Lean files across seven solver repositories, including 3,644 theorem declarations and 212 lemmas. In [our classification](audit/substance/), 598 of 3,634 passing statements are type witnesses or self-comparisons. The division of other statements into restricted and general properties reflects our judgment about their hypotheses.
 
 [Original source replay](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50683770427) · [Independent Lean proofs](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50684107262)
 

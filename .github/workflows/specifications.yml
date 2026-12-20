@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - name: Check stage formulas, field counts, modal ordering and zero speeds
+      - name: Check stages, field counts, DG traces and volumes, zero speeds and roundoff
         run: python3 audit/specs/run.py --group shared
   models:
     strategy:

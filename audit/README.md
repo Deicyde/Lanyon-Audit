@@ -1,6 +1,6 @@
 # Replay of Lanyon’s public Lean sources
 
-**Two constant-state volume identities are false in Lanyon’s two-dimensional, degree-two hyperbolic GR Maxwell solver.** [Six Lean proofs](../Challenge.lean) refute the x and y statements in that file. Four other files fail because their definitions omit required fields.
+**Lean rejected two proof scripts for constant-state volume identities in the December 19, 2026 GR Maxwell release.** [Six Lean proofs](../Challenge.lean) refute the x and y statements in that file. Four other files fail because their definitions omit required fields.
 
 The December 20, 2026 [replay](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50683770427) covered **106 files, 3,644 theorem declarations and 212 lemmas**. Of those files, 101 checked in full and five failed. Counts include repeated declarations in different files. The audit used the public default branches at the [pinned commits](revisions.json). The other two public repositories, [LanyonScripts](https://github.com/lanyonai/LanyonScripts/tree/850d032210ff74bacbe4ae7296b672887f48dff0) and [gkeyll](https://github.com/lanyonai/gkeyll/tree/5f1935680e89210e7d099ede2fe15bbdc873e682), contained no Lean files. The audit does not cover historical revisions, private source, Rocq or Lanyon’s internal prover.
 
@@ -19,7 +19,7 @@ The December 20, 2026 [replay](https://github.com/Deicyde/Lanyon-Audit/actions/r
 
 ## What the passing statements guarantee
 
-[The follow-up audit](substance/) classifies each of the 3,634 passing theorem declarations and links it to the pinned source. It includes new Lean and C checks of a [wave speed that the tables miss](spectrum/) and [seven stage functions that use the wrong derivative](stages/).
+[The follow-up audit](substance/) classifies each of the 3,634 passing theorem declarations and links it to the pinned source. It includes a [December reproduction](spectrum/) of the [August flux and speed discrepancy reported by jasisz](https://github.com/lanyonai/GeneralRelativisticMaxwell/issues/1) and checks of [seven stage functions that use the wrong derivative](stages/). The [six-repository specification audit](specs/) tests the other 92 Racket files and corresponding C routines.
 
 ## What Lean reported
 

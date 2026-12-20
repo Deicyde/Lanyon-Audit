@@ -39,7 +39,7 @@ def main():
                 list(pool.map(lambda repo: fetch(folder, repo), GROUPS.get(args.group, ALL)))
         groups = [args.group] if args.group else [*GROUPS, "shared"]
         for group in groups:
-            for part in (["structure", "faces", "zero"] if group == "shared" else [group]):
+            for part in (["structure", "faces", "volumes", "zero", "roundoff"] if group == "shared" else [group]):
                 entry = HERE / ("structure.py" if part == "structure" else part + "/check.py")
                 cmd = [sys.executable, entry, "--clones", folder]
                 if args.lean and group in GROUPS:

@@ -1,8 +1,10 @@
 # What Lanyon’s passing Lean theorems establish
 
-Of **3,634 passing theorem declarations**, **598 (16.5%)** establish no independent fact about the solver. Another **262 (7.2%)** read off behavior already explicit in the definitions. The remaining **2,774 (76.3%)** check mathematical properties of the formulas. Most apply only to restricted inputs. **596 (16.4% of all passes)** establish relationships across independently varying inputs.
+**This is our classification of the 3,634 passing theorem declarations.** Two patterns can be checked mechanically. In 299 statements a real expression witnesses its own existence. Another 299 compare two copies of the same formula. Together these account for **598 declarations (16.5%)**.
 
-The strongest results are **196 local conservation identities**. None of the statements proves correctness of a complete simulation, convergence to a PDE solution, or equivalence between the Lean real-number formulas and floating-point C execution.
+For the rest, we classify 262 as direct consequences of definitions and 2,774 (76.3%) as checks of mathematical relationships. **The split between 2,178 restricted cases and 596 general local identities is a judgment about the allowed inputs.** These percentages describe statements, with repeated variants counted separately. They do not measure the fraction of a solver verified.
+
+We consider the strongest results to be **196 local conservation identities**. None of the statements proves correctness of a complete simulation, convergence to a PDE solution, or equivalence between the Lean real-number formulas and floating-point C execution.
 
 [Seven-repository verification run](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50685928808) · [Per-theorem indexes](#per-theorem-indexes) · [Reproduction](#reproduction) · [Original replay](../)
 
@@ -23,13 +25,15 @@ In the strict sense of an implication that holds because its premise is impossib
 
 ## Two mistakes the passing theorems miss
 
-### The speed table misses an actual eigenvalue
+### The flux and speed table can disagree
+
+**Prior reports.** In [AdvectionDiffusion #2](https://github.com/lanyonai/AdvectionDiffusion/issues/2) on July 19 and [MaxwellEquations #1](https://github.com/lanyonai/MaxwellEquations/issues/1) on July 20, 2026, demirelo showed that the generated hyperbolicity statements supply no link between a listed value and a flux Jacobian. Later examples include [Euler](https://github.com/lanyonai/CompressibleEuler/issues/4), [MHD](https://github.com/lanyonai/IdealMHD/issues/3) and [Burgers](https://github.com/lanyonai/BurgersEquation/issues/3) from jsmorph. The counts here apply to the December releases.
 
 The [hyperbolicity theorem](https://github.com/lanyonai/AdvectionDiffusion/blob/2937d566129f45999b9faeec6b37675be81cab19/proofs/linear_advection_1d_dg_p1.lean#L116-L118) has the shape `∃ r : Real, r = e`, repeated for each listed entry. Any real expression works, even a wrong one. The [stability theorem](https://github.com/lanyonai/AdvectionDiffusion/blob/2937d566129f45999b9faeec6b37675be81cab19/proofs/linear_advection_1d_dg_p1.lean#L120-L122) compares a [speed](https://github.com/lanyonai/AdvectionDiffusion/blob/2937d566129f45999b9faeec6b37675be81cab19/proofs/linear_advection_1d_dg_p1.lean#L56-L63) with a separately named [eigenvalue](https://github.com/lanyonai/AdvectionDiffusion/blob/2937d566129f45999b9faeec6b37675be81cab19/proofs/linear_advection_1d_dg_p1.lean#L102-L109). In this example both are just `a`. In all 299 passing pairs, the complete defining bodies match after ignoring whitespace and renaming the output fields.
 
 For a hyperbolic system, the relevant mathematical question concerns the [eigenvalues and eigenvectors of the actual flux Jacobian](https://www.clawpack.org/riemann_book/html/Introduction.html). The two theorem families never establish that connection.
 
-[Our 1D GR Maxwell example](../spectrum/) makes the distinction concrete. At an input accepted by Lanyon’s validators, Lean checked a nonzero vector with **Jv = v/2**, while both published lists have maximum magnitude **1/4**. The C solver reports HLL endpoints of **−1/4 and +1/4**. The original theorems still pass. This establishes a missed speed, without making a claim about the stability of a complete simulation.
+The [GR Maxwell mismatch reported by jasisz](https://github.com/lanyonai/GeneralRelativisticMaxwell/issues/1) persists in our [December reproduction](../spectrum/). At an input accepted by Lanyon’s validators, Lean checked a nonzero vector with **Jv = v/2**, while both published lists have maximum magnitude **1/4**. The C solver reports HLL endpoints of **−1/4 and +1/4**. The original theorems still pass. This establishes an inconsistency. It leaves open which formula should change.
 
 ### Zero-step and zero-derivative tests hide a wrong component
 

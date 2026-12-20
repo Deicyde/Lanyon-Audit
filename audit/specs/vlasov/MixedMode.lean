@@ -28,7 +28,8 @@ theorem mixedMode : published = 0 ∧ gauss = 4 / 3 ∧ published ≠ gauss := b
   have hg : gauss = 4 / 3 := by
     calc
       gauss = 4 * (1 / Real.sqrt 3) ^ 2 := by
-        norm_num [gauss, fluxAt, point, params, vxFluxExprs] <;> ring
+        simp only [gauss, fluxAt, point, params, vxFluxExprs, one_mul, mul_one, div_one]
+        ring
       _ = 4 / 3 := by
         rw [div_pow, Real.sq_sqrt (by norm_num : (0 : Real) ≤ 3)]
         norm_num
