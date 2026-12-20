@@ -1,0 +1,90 @@
+Lean 4.37.0-rc2, Mathlib f5b7d335d253ead4ba240b0748f9eb3c2f4855a3
+Error and warning excerpts from the unmodified upstream declarations.
+Timestamps, temporary directory prefixes, blank lines and editor hints omitted.
+
+GeneralRelativisticMaxwell/proofs/gr_hyperbolic_maxwell_2d_dg_p2.lean
+https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427/job/156395060611
+
+gr_hyperbolic_maxwell_2d_dg_p2.lean:7504:2: error: unsolved goals
+case right.right.left
+C : Coordinates
+U : State
+P : Parameters
+⊢ P.c ^ 2 * (-(U.alpha * U.By) - U.beta_z * U.Dx + U.beta_x * U.Dz) =
+    P.c ^ 2 * (-(U.alpha * U.By) + U.beta_z * U.Dx - U.beta_x * U.Dz)
+gr_hyperbolic_maxwell_2d_dg_p2.lean:7508:2: error: unsolved goals
+case right.right.right.right.left
+C : Coordinates
+U : State
+P : Parameters
+⊢ U.beta_x * U.By - U.beta_y * U.Bx - U.alpha * U.Dz = -(U.beta_x * U.By) + U.beta_y * U.Bx - U.alpha * U.Dz
+gr_hyperbolic_maxwell_2d_dg_p2.lean:7512:2: error: unsolved goals
+case right.right.right.right.right.right.left
+C : Coordinates
+U : State
+P : Parameters
+⊢ P.chi * (U.alpha * U.Dx + U.beta_z * U.By - U.beta_y * U.Bz) =
+    P.chi * (U.alpha * U.Dx - U.beta_z * U.By + U.beta_y * U.Bz)
+gr_hyperbolic_maxwell_2d_dg_p2.lean:7655:2: error: unsolved goals
+case right.right.right.left
+C : Coordinates
+U : State
+P : Parameters
+⊢ U.alpha * U.Dz + U.beta_y * U.Bx - U.beta_x * U.By = U.alpha * U.Dz - U.beta_y * U.Bx + U.beta_x * U.By
+gr_hyperbolic_maxwell_2d_dg_p2.lean:7659:2: error: unsolved goals
+case right.right.right.right.right.left
+C : Coordinates
+U : State
+P : Parameters
+⊢ U.beta_y * U.Bz - U.beta_z * U.By - U.alpha * U.Dx = -(U.beta_y * U.Bz) + U.beta_z * U.By - U.alpha * U.Dx
+gr_hyperbolic_maxwell_2d_dg_p2.lean:7663:2: error: unsolved goals
+case right.right.right.right.right.right.right.left
+C : Coordinates
+U : State
+P : Parameters
+⊢ P.c ^ 2 * P.gamma * (U.alpha * U.By + U.beta_z * U.Dx - U.beta_x * U.Dz) =
+    P.c ^ 2 * P.gamma * (U.alpha * U.By - U.beta_z * U.Dx + U.beta_x * U.Dz)
+
+IdealMHD/proofs/ideal_mhd_2d.lean
+https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427/job/156395060828
+
+ideal_mhd_2d.lean:1019:2: error: Fields missing: `mu8`
+ideal_mhd_2d.lean:1166:2: error: Fields missing: `lambda8`
+ideal_mhd_2d.lean:1207:10: warning: declaration uses `sorry`
+ideal_mhd_2d.lean:1207:28: warning: declaration uses `sorry`
+
+IdealMHD/proofs/ideal_mhd_2d_dg_p1.lean
+https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427/job/156395060828
+
+ideal_mhd_2d_dg_p1.lean:1019:2: error: Fields missing: `mu8`
+ideal_mhd_2d_dg_p1.lean:1166:2: error: Fields missing: `lambda8`
+ideal_mhd_2d_dg_p1.lean:1207:10: warning: declaration uses `sorry`
+ideal_mhd_2d_dg_p1.lean:1207:28: warning: declaration uses `sorry`
+
+IdealMHD/proofs/ideal_mhd_2d_dg_p2.lean
+https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427/job/156395060828
+
+ideal_mhd_2d_dg_p2.lean:1019:2: error: Fields missing: `mu8`
+ideal_mhd_2d_dg_p2.lean:1166:2: error: Fields missing: `lambda8`
+ideal_mhd_2d_dg_p2.lean:1207:10: warning: declaration uses `sorry`
+ideal_mhd_2d_dg_p2.lean:1207:28: warning: declaration uses `sorry`
+
+MaxwellEquations/proofs/hyperbolic_maxwell_2d.lean
+https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427/job/156395060924
+
+hyperbolic_maxwell_2d.lean:685:2: error: Fields missing: `diffusive_flux_psi`
+hyperbolic_maxwell_2d.lean:726:2: error: Fields missing: `diffusive_flux_psi`
+hyperbolic_maxwell_2d.lean:784:2: error: unsolved goals
+case right.right.right.right.right.right.right
+C : Coordinates
+U : State
+P : Parameters
+⊢ sorry = 0
+hyperbolic_maxwell_2d.lean:771:15: warning: declaration uses `sorry`
+hyperbolic_maxwell_2d.lean:828:2: error: unsolved goals
+case right.right.right.right.right.right.right
+C : Coordinates
+U : State
+P : Parameters
+⊢ sorry = 0
+hyperbolic_maxwell_2d.lean:815:15: warning: declaration uses `sorry`
