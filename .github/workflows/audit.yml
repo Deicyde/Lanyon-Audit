@@ -1,0 +1,37 @@
+name: Audit Lanyon Lean sources
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["audit/check.py", "audit/revisions.json", ".github/workflows/audit.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        repo: [GeneralRelativisticMaxwell, IdealMHD, MaxwellEquations, ElectrostaticVlasov, CompressibleEuler, AdvectionDiffusion, BurgersEquation]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Install Elan 4.5.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum --check
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the pinned dependencies
+        run: |
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+          lake exe cache get $(awk '/^import Mathlib/ {print $2}' LanyonStatement.lean)
+      - name: Check all theorems and lemmas and report axiom dependencies
+        run: lake env python3 audit/check.py --repo "${{ matrix.repo }}"

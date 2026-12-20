@@ -1,0 +1,9 @@
+{
+  "AdvectionDiffusion": "2937d566129f45999b9faeec6b37675be81cab19",
+  "BurgersEquation": "29e92197581c02b27ba64d822cf69cf1be8d0062",
+  "CompressibleEuler": "baea23e8c0e076bf40f709b1842ee8a7b9819177",
+  "ElectrostaticVlasov": "e19cbec65ea8ff4545a80bd27687323fc5ca3449",
+  "GeneralRelativisticMaxwell": "10b264433d1c34bd6947af270109a79491fb772c",
+  "IdealMHD": "894591c153dc506f7e852836cac6acc8af13c9c7",
+  "MaxwellEquations": "37061ddff1b29c86d9d87bd2c04fb6f7697c1091"
+}
