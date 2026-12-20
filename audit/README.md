@@ -2,20 +2,20 @@
 
 **Two constant-state volume identities are false in Lanyon’s two-dimensional, degree-two hyperbolic GR Maxwell solver.** [Six Lean proofs](../Challenge.lean) refute the x and y statements in that file. Four other files fail because their definitions omit required fields.
 
-The December 20, 2026 [replay](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427) covered **106 files, 3,644 theorem declarations and 212 lemmas**. Of those files, 101 checked in full and five failed. Counts include repeated declarations in different files. The audit used the public default branches at the [pinned commits](revisions.json). The other two public repositories, [LanyonScripts](https://github.com/lanyonai/LanyonScripts/tree/850d032210ff74bacbe4ae7296b672887f48dff0) and [gkeyll](https://github.com/lanyonai/gkeyll/tree/5f1935680e89210e7d099ede2fe15bbdc873e682), contained no Lean files. The audit does not cover historical revisions, private source, Rocq or Lanyon’s internal prover.
+The December 20, 2026 [replay](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50683770427) covered **106 files, 3,644 theorem declarations and 212 lemmas**. Of those files, 101 checked in full and five failed. Counts include repeated declarations in different files. The audit used the public default branches at the [pinned commits](revisions.json). The other two public repositories, [LanyonScripts](https://github.com/lanyonai/LanyonScripts/tree/850d032210ff74bacbe4ae7296b672887f48dff0) and [gkeyll](https://github.com/lanyonai/gkeyll/tree/5f1935680e89210e7d099ede2fe15bbdc873e682), contained no Lean files. The audit does not cover historical revisions, private source, Rocq or Lanyon’s internal prover.
 
 | Pinned repository | Lean files | Theorems | Lemmas | Files passing | Replay log |
 |---|---:|---:|---:|---:|---|
-| [AdvectionDiffusion](https://github.com/lanyonai/AdvectionDiffusion/tree/2937d566129f45999b9faeec6b37675be81cab19) | 21 | 738 | 42 | 21 | [Job](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427/job/156395060830) |
-| [BurgersEquation](https://github.com/lanyonai/BurgersEquation/tree/29e92197581c02b27ba64d822cf69cf1be8d0062) | 21 | 738 | 42 | 21 | [Job](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427/job/156395061014) |
-| [CompressibleEuler](https://github.com/lanyonai/CompressibleEuler/tree/baea23e8c0e076bf40f709b1842ee8a7b9819177) | 14 | 428 | 28 | 14 | [Job](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427/job/156395060806) |
-| [ElectrostaticVlasov](https://github.com/lanyonai/ElectrostaticVlasov/tree/e19cbec65ea8ff4545a80bd27687323fc5ca3449) | 8 | 456 | 16 | 8 | [Job](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427/job/156395061009) |
-| [GeneralRelativisticMaxwell](https://github.com/lanyonai/GeneralRelativisticMaxwell/tree/10b264433d1c34bd6947af270109a79491fb772c) | 14 | 428 | 28 | 13 | [Job](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427/job/156395060611) |
-| [IdealMHD](https://github.com/lanyonai/IdealMHD/tree/894591c153dc506f7e852836cac6acc8af13c9c7) | 14 | 428 | 28 | 11 | [Job](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427/job/156395060828) |
-| [MaxwellEquations](https://github.com/lanyonai/MaxwellEquations/tree/37061ddff1b29c86d9d87bd2c04fb6f7697c1091) | 14 | 428 | 28 | 13 | [Job](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427/job/156395060924) |
+| [AdvectionDiffusion](https://github.com/lanyonai/AdvectionDiffusion/tree/2937d566129f45999b9faeec6b37675be81cab19) | 21 | 738 | 42 | 21 | [Job](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50683770427/job/156395060830) |
+| [BurgersEquation](https://github.com/lanyonai/BurgersEquation/tree/29e92197581c02b27ba64d822cf69cf1be8d0062) | 21 | 738 | 42 | 21 | [Job](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50683770427/job/156395061014) |
+| [CompressibleEuler](https://github.com/lanyonai/CompressibleEuler/tree/baea23e8c0e076bf40f709b1842ee8a7b9819177) | 14 | 428 | 28 | 14 | [Job](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50683770427/job/156395060806) |
+| [ElectrostaticVlasov](https://github.com/lanyonai/ElectrostaticVlasov/tree/e19cbec65ea8ff4545a80bd27687323fc5ca3449) | 8 | 456 | 16 | 8 | [Job](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50683770427/job/156395061009) |
+| [GeneralRelativisticMaxwell](https://github.com/lanyonai/GeneralRelativisticMaxwell/tree/10b264433d1c34bd6947af270109a79491fb772c) | 14 | 428 | 28 | 13 | [Job](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50683770427/job/156395060611) |
+| [IdealMHD](https://github.com/lanyonai/IdealMHD/tree/894591c153dc506f7e852836cac6acc8af13c9c7) | 14 | 428 | 28 | 11 | [Job](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50683770427/job/156395060828) |
+| [MaxwellEquations](https://github.com/lanyonai/MaxwellEquations/tree/37061ddff1b29c86d9d87bd2c04fb6f7697c1091) | 14 | 428 | 28 | 13 | [Job](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50683770427/job/156395060924) |
 | **Total** | **106** | **3,644** | **212** | **101** | |
 
-[Per-file results](results.jsonl) · [Lean diagnostics](diagnostics.txt) · [Checker](check.py) · [Separate tests on modified copies](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50684597639)
+[Per-file results](results.jsonl) · [Lean diagnostics](diagnostics.txt) · [Checker](check.py) · [Separate tests on modified copies](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50684597639)
 
 ## What the passing statements guarantee
 

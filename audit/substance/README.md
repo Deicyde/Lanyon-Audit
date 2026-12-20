@@ -4,7 +4,7 @@ Of **3,634 passing theorem declarations**, **598 (16.5%)** establish no independ
 
 The strongest results are **196 local conservation identities**. None of the statements proves correctness of a complete simulation, convergence to a PDE solution, or equivalence between the Lean real-number formulas and floating-point C execution.
 
-[Seven-repository verification run](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50685928808) · [Per-theorem indexes](#per-theorem-indexes) · [Reproduction](#reproduction) · [Original replay](../)
+[Seven-repository verification run](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50685928808) · [Per-theorem indexes](#per-theorem-indexes) · [Reproduction](#reproduction) · [Original replay](../)
 
 ## How to interpret the counts
 
@@ -93,7 +93,7 @@ The [two algebraic lemmas](https://github.com/lanyonai/AdvectionDiffusion/blob/2
 
 [The scanner](scan.py) reads Git objects from the [same commits](../revisions.json) as the [original Lean replay](../results.jsonl). It counts `theorem` declarations with standard axiom dependencies, including unaffected declarations in files with other failures. It excludes ten declarations with `sorryAx` and all 212 helper lemmas. It classifies entire conjunctions by the input restrictions and the quantities compared. The rules target this fixed set of generated files. They are not a general test for mathematical significance.
 
-[The Lean generator](proofs.py) discards every upstream proof and retains the necessary source definitions. It checks all 299 existential claims with the supplied value and reflexivity, all 299 comparisons with `le_refl`, 260 direct checks with `rfl`, and two zero-product sums by simplification. It also checks all 196 conservation witnesses against the speed functions and a component of the physical flux. The scanner matches the nonzero-gap hypothesis to those speed functions. The [CI run](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50685928808) verifies every generated declaration’s axiom dependencies.
+[The Lean generator](proofs.py) discards every upstream proof and retains the necessary source definitions. It checks all 299 existential claims with the supplied value and reflexivity, all 299 comparisons with `le_refl`, 260 direct checks with `rfl`, and two zero-product sums by simplification. It also checks all 196 conservation witnesses against the speed functions and a component of the physical flux. The scanner matches the nonzero-gap hypothesis to those speed functions. The [CI run](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50685928808) verifies every generated declaration’s axiom dependencies.
 
 After [setting up Lean and Mathlib](../../README.md#reproduce-the-challenge), run from the repository root
 

@@ -1,6 +1,6 @@
 # Two false theorems and two specification errors in Lanyon’s GR Maxwell solvers
 
-At [Lanyon’s published revision `10b2644`](https://github.com/lanyonai/GeneralRelativisticMaxwell/tree/10b264433d1c34bd6947af270109a79491fb772c), **two Lean theorem statements are false**. In the [source replay](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427/job/156395060611), Lean rejects both proof scripts because they leave goals open. [Challenge.lean](Challenge.lean#L38-L72) proves the negation of each statement.
+At [Lanyon’s published revision `10b2644`](https://github.com/lanyonai/GeneralRelativisticMaxwell/tree/10b264433d1c34bd6947af270109a79491fb772c), **two Lean theorem statements are false**. In the [source replay](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50683770427/job/156395060611), Lean rejects both proof scripts because they leave goals open. [Challenge.lean](Challenge.lean#L38-L72) proves the negation of each statement.
 
 **The published Racket specifications also underestimate a wave speed and use the wrong derivative in a time step.** The related Lean theorems pass because they check narrower claims. For all four findings, the proofs use Lanyon’s Lean definitions and the numerical tests call Lanyon’s C code.
 
@@ -370,7 +370,7 @@ lake env python3 audit/spectrum/check_spectrum.py
 lake env python3 audit/stages/check_stages.py
 ```
 
-Success means the counterexamples were reproduced. [GitHub Actions](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/workflows/challenge.yml) runs all four checks. The project pins [Lean 4.37.0-rc2](lean-toolchain) and [Mathlib `f5b7d33`](lakefile.toml). Each of the six `#print axioms` reports in the challenge should list only `propext`, `Classical.choice` and `Quot.sound`.
+Success means the counterexamples were reproduced. [GitHub Actions](https://github.com/Deicyde/Lanyon-Audit/actions/workflows/challenge.yml) runs all four checks. The project pins [Lean 4.37.0-rc2](lean-toolchain) and [Mathlib `f5b7d33`](lakefile.toml). Each of the six `#print axioms` reports in the challenge should list only `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Reproduce the numbers in C
 
@@ -385,6 +385,6 @@ python3 audit/stages/check_stages.py --c-only
 
 The [full audit](audit/) covers 106 Lean files across seven solver repositories, including 3,644 theorem declarations and 212 lemmas. The [statement-by-statement analysis](audit/substance/) classifies all 3,634 passing theorem declarations and explains which correctness properties they establish.
 
-[Original source replay](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427) · [Independent Lean proofs](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50684107262)
+[Original source replay](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50683770427) · [Independent Lean proofs](https://github.com/Deicyde/Lanyon-Audit/actions/runs/50684107262)
 
 The upstream source and extracted definitions are copyright 2026 Lanyon AI Inc. and distributed under the [MIT license](LICENSE). This is an independent reproduction.
