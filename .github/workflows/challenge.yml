@@ -1,4 +1,4 @@
-name: Check counterexamples and isolate missing fields
+name: Verify two false theorem statements and two specification errors
 
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
       - name: Compare the README and Lean propositions with the pinned source
         run: python3 check_source.py
-      - name: Reproduce all six discrepancies in C
+      - name: Reproduce six failed volume equalities in C
         run: |
           cc -std=c11 -O2 maxwell_test.c -lm -o maxwell-test
           ./maxwell-test
@@ -37,5 +37,9 @@ jobs:
           lake exe cache get $(awk '/^import Mathlib/ {print $2}' LanyonStatement.lean)
       - name: Prove both negations and print the axioms
         run: lake build Challenge
+      - name: Verify the missing wave speed in Lean and C
+        run: lake env python3 audit/spectrum/check_spectrum.py
+      - name: Verify the wrong derivative in all seven stage functions in Lean and C
+        run: lake env python3 audit/stages/check_stages.py
       - name: Isolate upstream errors in temporary copies and test the omitted C fields
         run: lake env python3 audit/diagnose.py

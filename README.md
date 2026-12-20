@@ -1,25 +1,54 @@
-# Two false Lean statements in Lanyon’s GR Maxwell solver
+# Two false theorems and two specification errors in Lanyon’s GR Maxwell solvers
 
-[**Challenge.lean**](Challenge.lean) proves the negations of two published theorems. Each theorem asserts twelve equalities for a constant state. **Three equalities in each theorem fail.** Lanyon’s own C routines return the same six discrepancies.
+At [Lanyon’s published revision `10b2644`](https://github.com/lanyonai/GeneralRelativisticMaxwell/tree/10b264433d1c34bd6947af270109a79491fb772c), **two Lean theorem statements are false**. In the [source replay](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427/job/156395060611), Lean rejects both proof scripts because they leave goals open. [Challenge.lean](Challenge.lean#L38-L72) proves the negation of each statement.
 
-[Audit of all 106 Lean files](audit/) · [Lean proofs](Challenge.lean#L38-L72) · [C reproduction](maxwell_test.c) · [Run the checks](#reproduce-the-challenge)
+**The published Racket specifications also underestimate a wave speed and use the wrong derivative in a time step.** The related Lean theorems pass because they check narrower claims. For all four findings, the proofs use Lanyon’s Lean definitions and the numerical tests call Lanyon’s C code.
 
-The [full audit](audit/) covers 3,644 theorem declarations and 212 lemmas across seven solver repositories. It distinguishes false statements from definitions that omit required fields. See the [original-source replay](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427) and the [independent Lean proofs](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50684107262).
+[Reproduce all four findings](#reproduce-the-challenge) · [Full theorem text](#exact-theorems-published-by-lanyon) · [All six failed equalities](#six-failed-equalities)
 
-## What the passing theorems establish
+## Two false published theorems
 
-[The statement-by-statement audit](audit/substance/) covers all **3,634** theorem declarations that passed the axiom check. It found 598 type-only claims or self-comparisons, 262 direct consequences of definitions, 2,178 checks on restricted inputs and 596 broader local identities. Of those 596, 196 relate physical flux jumps to wave fluctuations when the two speeds differ.
+Both theorems concern the 2D degree-two discontinuous Galerkin solver. Each claims that, for every constant state, twelve volume terms equal four times the corresponding flux. One failed equality refutes the whole statement. **Three fail in each direction.**
 
-Two examples show why scope matters. A passing stability comparison [misses an eigenvalue twice the largest reported speed](audit/spectrum/). Fourteen passing time-step checks [miss a Dy/Dz mix-up in seven stage functions](audit/stages/). The formal statements still hold in both examples.
+| Lanyon’s theorem | One counterexample | Lean proof |
+|---|---|---|
+| [`xVolumeIntegralLinearityPreservation`](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_2d_dg_p2.lean#L7374-L7498) | With $D_z=1$ and $\beta_x=1/2$, the [third equality](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_2d_dg_p2.lean#L7489) requires **+2 = −2**. | [`¬ PublishedXClaim`](Challenge.lean#L38-L54) |
+| [`yVolumeIntegralLinearityPreservation`](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_2d_dg_p2.lean#L7523-L7647) | With $B_y=1$ and $\beta_x=1/2$, the [fourth equality](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_2d_dg_p2.lean#L7639) requires **−2 = +2**. | [`¬ PublishedYClaim`](Challenge.lean#L56-L72) |
+
+Both examples use the origin, $c=\alpha=1$ and $\chi=\gamma=1/2$. All unlisted state fields are zero. The [C test](maxwell_test.c) checks that Lanyon’s validators accept the inputs.
+
+## Two errors in the published specifications
+
+### 1. The 1D wave speeds miss an eigenvalue
+
+Lanyon’s [Racket specification](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_hyperbolic_maxwell_1d.rkt#L4-L43) defines both the flux and the wave speeds. Set $\alpha=1/4$, $c=\chi=\gamma=1$ and all other state fields to zero. Varying just $(D_x,\phi)$ gives the flux $(\phi,D_x/4)$. Its Jacobian sends $(2,1)$ to $(1,1/2)$, exactly half the original vector. The other ten components stay zero.
+
+That gives a **wave speed of 1/2**. The largest magnitude in the published table is **1/4**. The [HLL speed estimates](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_hyperbolic_maxwell_1d.rkt#L124-L129) also give only $[-1/4,1/4]$.
+
+**Why the proofs pass.** [`xHyperbolicity`](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_1d.lean#L462-L474) asks for a real number equal to each already real-valued entry. [`xWaveStability`](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_1d.lean#L499-L511) compares two lists computed from the same formulas. Neither checks that the listed values are eigenvalues of the flux Jacobian.
+
+[Lean proof for all 12 rows](audit/spectrum/Spectrum.lean#L36-L69) · [C test](audit/spectrum/spectrum_test.c) · [Full calculation](audit/spectrum/)
+
+### 2. The second Runge–Kutta stage updates Dy with the Dz derivative
+
+The [2D](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_maxwell_2d.rkt#L312-L314) and [3D](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_maxwell_3d.rkt#L438-L440) Racket specifications use `Dz1_rhs` in the `Dy` update. The same error occurs in seven functions. [SSP-RK3](https://gkeyll.readthedocs.io/en/latest/dev/ssp-rk.html#ssp-rk3) applies the update to each component with its own derivative.
+
+```text
+Published Dy₂     3/4 Dy₀ + 1/4 (Dy₁ + dt · Dz1_rhs)
+SSP-RK3 Dy₂       3/4 Dy₀ + 1/4 (Dy₁ + dt · Dy1_rhs)
+```
+
+Set `dt = 1`, `Dy₀ = Dy₁ = Dy1_rhs = 0` and `Dz1_rhs = 1`. All seven functions return **Dy₂ = 1/4**. The componentwise formula gives **Dy₂ = 0**.
+
+**Why the proofs pass.** The [consistency checks](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_maxwell_2d.lean#L3941-L3946) set the time step to zero. The [equilibrium checks](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_maxwell_2d.lean#L4214-L4232) set every derivative to zero. Both choices erase the disputed term, so all 14 checks pass.
+
+[Lean proof for each function](audit/stages/check_stages.py#L31-L46) · [C test](audit/stages/stage_test.c) · [All seven cases](audit/stages/)
+
+These examples establish a missed wave speed and an incorrect stage update for supplied derivatives. Whether a complete simulation becomes unstable is a separate question.
 
 ## Exact theorems published by Lanyon
 
-Both appear in [Lanyon AI Inc.’s `GeneralRelativisticMaxwell` repository, commit `10b2644`](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_2d_dg_p2.lean#L7374-L7670), in `proofs/gr_hyperbolic_maxwell_2d_dg_p2.lean`. The namespace is `gr_hyperbolic_maxwell_2d_p2_modal_dg`.
-
-| Published declaration | Original statement | Proof of the negation |
-|---|---|---|
-| `xVolumeIntegralLinearityPreservation` | [Lines 7374–7498](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_2d_dg_p2.lean#L7374-L7498) | [`¬ PublishedXClaim`](Challenge.lean#L38-L54) |
-| `yVolumeIntegralLinearityPreservation` | [Lines 7523–7647](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_2d_dg_p2.lean#L7523-L7647) | [`¬ PublishedYClaim`](Challenge.lean#L56-L72) |
+Both declarations appear in [`proofs/gr_hyperbolic_maxwell_2d_dg_p2.lean`](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_2d_dg_p2.lean#L7374-L7670) in the namespace `gr_hyperbolic_maxwell_2d_p2_modal_dg`. The excerpts include every hypothesis and equality, through the opening `:= by`. [The source check](check_source.py) compares each quotation with the pinned file byte for byte after normalizing line endings.
 
 <details>
 <summary>Read the exact x-direction declaration, through the opening of its proof</summary>
@@ -322,26 +351,40 @@ Lanyon’s [x proof script](https://github.com/lanyonai/GeneralRelativisticMaxwe
 
 ## Reproduce the challenge
 
-From the repository root, with [Elan](https://github.com/leanprover/elan) and Python 3.9+ installed, run
+From the repository root, use Python 3.9+, Git, a C11 compiler and [Elan](https://github.com/leanprover/elan). The first two checks use the [included snapshots](upstream/). The Lean setup downloads the pinned dependencies. The final two commands fetch the [pinned GR Maxwell revision](audit/revisions.json) into temporary directories.
 
 ```sh
+# Compare the two quoted theorems and all 24 equalities with the originals.
 python3 check_source.py
+
+# Reproduce the six failed equalities in C.
+cc -std=c11 -O2 maxwell_test.c -lm -o maxwell-test && ./maxwell-test
+
+# Prove both negations in Lean.
 MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
 lake exe cache get $(awk '/^import Mathlib/ {print $2}' LanyonStatement.lean)
 lake build Challenge
+
+# Check the two specification errors in Lean and C.
+lake env python3 audit/spectrum/check_spectrum.py
+lake env python3 audit/stages/check_stages.py
 ```
 
-[The source check](check_source.py) verifies the Git blob IDs of the [snapshots](upstream), compares both full quotations with the original declarations and reconstructs the entire Lean statement file. It runs offline. The project pins [Lean 4.37.0-rc2](lean-toolchain) and [Mathlib `f5b7d33`](lakefile.toml).
-
-A successful build proves both negations. Each of the six `#print axioms` reports should list only `propext`, `Classical.choice` and `Quot.sound`. [GitHub Actions](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/workflows/challenge.yml) runs these checks and the C test.
+Success means the counterexamples were reproduced. [GitHub Actions](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/workflows/challenge.yml) runs all four checks. The project pins [Lean 4.37.0-rc2](lean-toolchain) and [Mathlib `f5b7d33`](lakefile.toml). Each of the six `#print axioms` reports in the challenge should list only `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Reproduce the numbers in C
 
+To skip the Lean setup, run the `cc` command above and then the following two commands. The volume test checks all six pairs within $10^{-12}$. The other tests check the wave speeds and stage outputs on inputs accepted by Lanyon’s validators.
+
 ```sh
-cc -std=c11 -O2 maxwell_test.c -lm -o maxwell-test
-./maxwell-test
+python3 audit/spectrum/check_spectrum.py --c-only
+python3 audit/stages/check_stages.py --c-only
 ```
 
-[The test](maxwell_test.c) calls Lanyon’s state and parameter validators, then evaluates both flux and volume routines for each input. It exits with status zero when all six pairs of values match the table up to a tolerance of $10^{-12}$.
+## What the passing theorems establish
+
+The [full audit](audit/) covers 106 Lean files across seven solver repositories, including 3,644 theorem declarations and 212 lemmas. The [statement-by-statement analysis](audit/substance/) classifies all 3,634 passing theorem declarations and explains which correctness properties they establish.
+
+[Original source replay](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427) · [Independent Lean proofs](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50684107262)
 
 The upstream source and extracted definitions are copyright 2026 Lanyon AI Inc. and distributed under the [MIT license](LICENSE). This is an independent reproduction.

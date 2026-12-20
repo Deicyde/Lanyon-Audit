@@ -1,6 +1,12 @@
 # A wave speed that the 1D GR Maxwell tables miss
 
-The published x-flux Jacobian has an eigenvalue of **1/2** at an input where every reported wave speed has magnitude **1/4 or zero**. Both [upstream Lean theorems](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_1d.lean#L463-L533) pass on the published definitions. The hyperbolicity statement asks for real numbers equal to entries of a real-valued list. The stability statement compares two lists that agree. Neither statement relates those entries to the Jacobian.
+The published x-flux Jacobian has an eigenvalue of **1/2** at an input where every reported wave speed has magnitude **1/4 or zero**. Both [upstream Lean theorems](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/proofs/gr_hyperbolic_maxwell_1d.lean#L462-L533) pass on the published definitions. The hyperbolicity statement asks for real numbers equal to entries of a real-valued list. The stability statement compares two lists that agree. Neither statement relates those entries to the Jacobian.
+
+## The discrepancy in the Racket specification
+
+The [state and parameter assumptions](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_hyperbolic_maxwell_1d.rkt#L4-L11) allow zero shift, $c=\chi=\gamma=1$ and any $\alpha>0$. With these choices the [flux](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_hyperbolic_maxwell_1d.rkt#L12-L30) in the $(D_x,\phi)$ coordinates is $(\phi,\alpha D_x)$. A change in just these two coordinates leaves all other flux components unchanged. The two characteristic speeds of this part of the system solve $\lambda^2=\alpha$.
+
+The [wave-speed table](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_hyperbolic_maxwell_1d.rkt#L31-L43) gives only $0$ and $\pm\alpha$. The [HLL estimates](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_hyperbolic_maxwell_1d.rkt#L124-L129) give $[-\alpha,\alpha]$ when the two states have the same lapse and zero shift. For $0<\alpha<1$, the positive speed $\sqrt{\alpha}$ exceeds that upper endpoint. The Lean proof below checks the specific case $\alpha=1/4$.
 
 ## The witness
 

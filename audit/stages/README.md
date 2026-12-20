@@ -9,6 +9,19 @@ Published        3/4 Dy₀ + 1/4 (Dy₁ + dt · RHS₁.Dz)
 
 The [2D degree-1 DG variant][control] uses the componentwise formula. The mix-up appears in the [2D Racket specification][r2], [Lean definition][l2] and [C implementation][c2], and likewise in [3D Racket][r3], [Lean][l3] and [C][c3].
 
+## The seven occurrences in the Racket specifications
+
+Each link points to the second-stage update for `Dy`. In each case, the next line also uses `Dz1_rhs` to update `Dz`.
+
+```racket
+`(+ (* 0.75 Dy0) (* 0.25 (+ Dy1 (* dt Dz1_rhs))))
+```
+
+| Model | x | y | z | Source |
+|---|---|---|---|---|
+| 2D | [Line 313](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_maxwell_2d.rkt#L313) | [Line 345](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_maxwell_2d.rkt#L345) | — | [Line 378](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_maxwell_2d.rkt#L378) |
+| 3D | [Line 439](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_maxwell_3d.rkt#L439) | [Line 471](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_maxwell_3d.rkt#L471) | [Line 503](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_maxwell_3d.rkt#L503) | [Line 536](https://github.com/lanyonai/GeneralRelativisticMaxwell/blob/10b264433d1c34bd6947af270109a79491fb772c/specifications/gr_maxwell_3d.rkt#L536) |
+
 ## Why the Lean tests pass
 
 [StageConsistency][zero-step] sets `dt = 0`. [StageEquilibriumPreservation][zero-rhs] sets every right-hand side to zero. Either choice cancels the term with the wrong component. All 14 corresponding stage theorems hold. The example shows what their hypotheses leave untested.
