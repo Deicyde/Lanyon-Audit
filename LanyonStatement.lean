@@ -15,6 +15,7 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 set_option linter.unusedSimpArgs false
 set_option maxHeartbeats 1000000
+set_option maxRecDepth 8000
 
 namespace gr_hyperbolic_maxwell_2d
 
@@ -1248,14 +1249,5 @@ def PublishedClaim : Prop :=
     ((xVolumeIntegralExprs C P U_DG).dg_volume_integral_beta_x_1) = 4 * (xFluxExprs C P U).flux_beta_x ∧
     ((xVolumeIntegralExprs C P U_DG).dg_volume_integral_beta_y_1) = 4 * (xFluxExprs C P U).flux_beta_y ∧
     ((xVolumeIntegralExprs C P U_DG).dg_volume_integral_beta_z_1) = 4 * (xFluxExprs C P U).flux_beta_z
-
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 8000 in
-theorem counterexample : ¬ PublishedClaim := by
-  intro h
-  have dz := (h ⟨0, 0⟩ ⟨0, 0, 1, 0, 0, 0, 0, 0, 1, 1/2, 0, 0⟩ ⟨1, 1/2, 1/2⟩).2.2.1
-  norm_num [xVolumeIntegralExprs, xFluxExprs] at dz
-
-#print axioms counterexample
 
 end gr_hyperbolic_maxwell_2d_p2_modal_dg

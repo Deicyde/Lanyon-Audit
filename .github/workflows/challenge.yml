@@ -1,0 +1,37 @@
+name: Check the Maxwell counterexample
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  challenge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Compare the README and Lean proposition with the pinned source
+        run: python3 check_source.py
+      - name: Reproduce the two values in C
+        run: |
+          cc -std=c11 -O2 maxwell_test.c -lm -o maxwell-test
+          ./maxwell-test
+      - name: Set up Lean
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+          build: "false"
+      - name: Fetch the pinned dependencies
+        run: |
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+          lake exe cache get $(awk '/^import Mathlib/ {print $2}' LanyonStatement.lean)
+      - name: Prove the negation and print the axioms
+        run: lake build Challenge
