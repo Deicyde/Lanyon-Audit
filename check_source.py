@@ -1,4 +1,4 @@
-"""Check the two upstream snapshots and the proposition refuted in Challenge.lean.
+"""Check the two upstream snapshots and the two propositions refuted in Challenge.lean.
 
 Run with Python 3.9+ from any directory. This check needs no network access.
 The git blob IDs below are from lanyonai/GeneralRelativisticMaxwell at
@@ -32,28 +32,32 @@ def section(first, last):
 # Keep the imports and the declarations needed to evaluate both sides.
 definitions = (
     section(1, 17) + "set_option maxRecDepth 8000\n"
-    + section(18, 103) + "end gr_hyperbolic_maxwell_2d\n\n"
-    + section(3391, 3504) + section(5374, 6278)
+    + section(18, 145) + "end gr_hyperbolic_maxwell_2d\n\n"
+    + section(3391, 3504) + section(5374, 7069)
 )
 
-# Convert the binders to universal quantifiers and keep the entire conclusion.
-# The proof that follows the upstream statement is deliberately excluded.
-declaration = section(7374, 7498)
-statement = declaration.removesuffix(" := by\n")
-statement = statement.replace(
-    "theorem xVolumeIntegralLinearityPreservation ",
-    "def PublishedClaim : Prop :=\n  ∀ ", 1,
-).replace("(P : Parameters) :\n", "(P : Parameters),\n", 1)
 
-expected = definitions + statement + "\n\nend gr_hyperbolic_maxwell_2d_p2_modal_dg\n"
-if (ROOT / "LanyonStatement.lean").read_text(encoding="utf-8") != expected:
-    raise SystemExit("Definitions or the quantified theorem differ from upstream")
+def quantify(declaration, direction):
+    """Keep the exact modal state and all twelve equalities, omitting the proof."""
+    header = f"theorem {direction}VolumeIntegralLinearityPreservation "
+    if not declaration.startswith(header) or not declaration.endswith(" := by\n"):
+        raise SystemExit("Unexpected upstream declaration")
+    return declaration.removesuffix(" := by\n").replace(
+        header, f"def Published{direction.upper()}Claim : Prop :=\n  ∀ ", 1,
+    ).replace("(P : Parameters) :\n", "(P : Parameters),\n", 1)
+
 
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
-if "```lean\n" + declaration + "```" not in readme:
-    raise SystemExit("The full declaration in the README differs from upstream")
-if "```lean\n" + lines[7489 - 1].strip().removesuffix(" ∧") + "\n```" not in readme:
-    raise SystemExit("The displayed third equality differs from upstream")
+expected = definitions
+for direction, first, last in [("x", 7374, 7498), ("y", 7523, 7647)]:
+    declaration = section(first, last)
+    if "```lean\n" + declaration + "```" not in readme:
+        raise SystemExit(f"The {direction} declaration in the README differs from upstream")
+    expected += quantify(declaration, direction) + "\n\n"
+expected += "end gr_hyperbolic_maxwell_2d_p2_modal_dg\n"
+if (ROOT / "LanyonStatement.lean").read_text(encoding="utf-8") != expected:
+    raise SystemExit("Definitions or the quantified statements differ from upstream")
+
 print("Both snapshots match the pinned Git blobs.")
-print("The README quotes the upstream declaration and its third equality.")
-print("The definitions and all 12 conjuncts match the upstream Lean statement.")
+print("The README quotes both original theorem declarations.")
+print("The definitions and all 24 conjuncts match the upstream Lean statements.")
