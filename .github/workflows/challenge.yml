@@ -1,9 +1,9 @@
-name: Verify two false theorem statements and two specification errors
+name: Reproduce two rejected GR Maxwell claims and two specification discrepancies
 
 on:
   push:
     branches: [main]
-    paths-ignore: ["audit/README.md", "audit/results.jsonl", "audit/diagnostics.txt", "audit/compare.py"]
+    paths-ignore: ["audit/specs/**", ".github/workflows/specifications.yml", "audit/README.md", "audit/results.jsonl", "audit/diagnostics.txt", "audit/compare.py"]
   workflow_dispatch:
 
 permissions:
@@ -37,7 +37,7 @@ jobs:
           lake exe cache get $(awk '/^import Mathlib/ {print $2}' LanyonStatement.lean)
       - name: Prove both negations and print the axioms
         run: lake build Challenge
-      - name: Verify the missing wave speed in Lean and C
+      - name: Check the GR flux and speed table inconsistency in Lean and C
         run: lake env python3 audit/spectrum/check_spectrum.py
       - name: Verify the wrong derivative in all seven stage functions in Lean and C
         run: lake env python3 audit/stages/check_stages.py
