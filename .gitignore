@@ -1,0 +1,7 @@
+.lake/
+*.olean
+*.ilean
+*.olean.*
+/maxwell-test
+.DS_Store
+__pycache__/
