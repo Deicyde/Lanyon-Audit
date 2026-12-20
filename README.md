@@ -2,7 +2,9 @@
 
 [**Challenge.lean**](Challenge.lean) proves the negations of two published theorems. Each theorem asserts twelve equalities for a constant state. **Three equalities in each theorem fail.** Lanyon’s own C routines return the same six discrepancies.
 
-[Full solver audit](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427) · [Lean proofs](Challenge.lean#L38-L72) · [C reproduction](maxwell_test.c) · [Run the checks](#reproduce-the-challenge)
+[Audit of all 106 Lean files](audit/) · [Lean proofs](Challenge.lean#L38-L72) · [C reproduction](maxwell_test.c) · [Run the checks](#reproduce-the-challenge)
+
+The [full audit](audit/) covers 3,644 theorem declarations and 212 lemmas across seven solver repositories. It distinguishes false statements from definitions that omit required fields. See the [original-source replay](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50683770427) and the [independent Lean proofs](https://github.com/Deicyde/lanyon-maxwell-counterexample/actions/runs/50684107262).
 
 ## Exact theorems published by Lanyon
 

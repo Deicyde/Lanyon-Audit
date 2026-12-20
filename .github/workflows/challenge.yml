@@ -1,8 +1,9 @@
-name: Check the Maxwell counterexamples
+name: Check counterexamples and isolate missing fields
 
 on:
   push:
     branches: [main]
+    paths-ignore: ["audit/README.md", "audit/results.jsonl", "audit/diagnostics.txt", "audit/compare.py"]
   workflow_dispatch:
 
 permissions:
@@ -36,5 +37,5 @@ jobs:
           lake exe cache get $(awk '/^import Mathlib/ {print $2}' LanyonStatement.lean)
       - name: Prove both negations and print the axioms
         run: lake build Challenge
-      - name: Isolate upstream errors in temporary copies and test the omitted C field
+      - name: Isolate upstream errors in temporary copies and test the omitted C fields
         run: lake env python3 audit/diagnose.py
